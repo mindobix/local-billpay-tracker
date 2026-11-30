@@ -93,8 +93,16 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('day-overlay').addEventListener('click', e => {
     if (e.target.id === 'day-overlay') closeDayModal();
   });
-  document.getElementById('bulk-add-overlay').addEventListener('click', e => {
-    if (e.target.id === 'bulk-add-overlay') closeBulkAddModal();
+  // Press outside the Add Bills card dismisses it. pointerdown (not click)
+  // so a tap that only blurs a field, or that lands on the page behind the
+  // dimmed backdrop, still closes the dialog.
+  document.addEventListener('pointerdown', e => {
+    const overlay = document.getElementById('bulk-add-overlay');
+    if (!overlay || overlay.style.display !== 'flex') return;
+    const modal = overlay.querySelector('.modal');
+    if (modal && modal.contains(e.target)) return;
+    closeBulkAddModal();
+    e.preventDefault();
   });
 
   document.addEventListener('keydown', e => {

@@ -1040,7 +1040,8 @@ tbody td {
 }
 
 /* ─── BULK ADD MODAL ─── */
-.modal-bulk { max-width: 860px; }
+#bulk-add-overlay { cursor: pointer; }
+.modal-bulk { max-width: 860px; cursor: default; }
 
 .bulk-date-row {
   display: flex;
