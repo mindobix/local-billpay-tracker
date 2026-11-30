@@ -86,21 +86,6 @@ function refreshPayeeSelects() {
 
 window.addEventListener('DOMContentLoaded', () => {
   refreshPayeeSelects();
-
-  document.getElementById('expense-overlay').addEventListener('click', e => {
-    if (e.target.id === 'expense-overlay') closeExpenseModal();
-  });
-  document.getElementById('day-overlay').addEventListener('click', e => {
-    if (e.target.id === 'day-overlay') closeDayModal();
-  });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeExpenseModal();
-      closeDayModal();
-    }
-  });
-
   switchView('calendar');
   renderStatsBar();
 });
